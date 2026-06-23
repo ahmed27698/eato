@@ -1,0 +1,142 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@theme {
+    --color-primary: #e63329;
+    --color-primary-dark: #c0251c;
+    --color-secondary: #f5a623;
+    --color-accent: #ffd700;
+    --color-dark: #1a1a1a;
+    --color-darker: #111111;
+    --font-family-sans: "Inter", system-ui, sans-serif;
+    --font-family-display: "Playfair Display", Georgia, serif;
+}
+
+:root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --bg-card: #f9f9f9;
+    --border: #e5e5e5;
+}
+
+[data-theme="dark"] {
+    --bg: #1a1a1a;
+    --fg: #f0f0f0;
+    --bg-card: #2a2a2a;
+    --border: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    transition:
+        background 0.3s,
+        color 0.3s;
+    overflow-x: hidden;
+}
+
+[dir="rtl"] body {
+    font-family: "Noto Sans Arabic", "Inter", sans-serif;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse-slow {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+.animate-fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+.animate-slide-left {
+    animation: slideInLeft 0.6s ease forwards;
+}
+.animate-pulse-slow {
+    animation: pulse-slow 2s ease infinite;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #e5e5e5 25%, #f0f0f0 50%, #e5e5e5 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+[data-theme="dark"] .skeleton {
+    background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+img {
+    display: block;
+}
