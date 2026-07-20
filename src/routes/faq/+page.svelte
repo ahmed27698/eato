@@ -16,7 +16,7 @@
 
 <svelte:head><title>FAQ – Eato</title></svelte:head>
 
-<HeroSection title={$t.faq.title} subtitle={$t.faq.sub} />
+<HeroSection title={$t.faq.title} subtitle={$t.faq.sub} image="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80" />
 
 <section class="py-20 bg-(--bg)">
   <div class="max-w-7xl mx-auto px-6">

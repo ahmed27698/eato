@@ -6,8 +6,14 @@
     title?: string;
     subtitle?: string;
     showBadges?: boolean;
+    image?: string;
   }
-  let { title, subtitle, showBadges = true }: Props = $props();
+  let {
+    title,
+    subtitle,
+    showBadges = true,
+    image = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80'
+  }: Props = $props();
 </script>
 
 <section class="relative min-h-140 flex items-center overflow-hidden bg-linear-to-br from-primary via-[#c5261d] to-[#a01f17]">
@@ -43,11 +49,7 @@
 
     <div class="relative">
       <div class="w-full aspect-4/3 rounded-2xl bg-gray-200 shadow-2xl overflow-hidden">
-        <div class="w-full h-full flex items-center justify-center bg-linear-to-br from-gray-100 to-gray-200">
-          <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-          </svg>
-        </div>
+        <img src={image} alt={title || $t.home.tagline} class="w-full h-full object-cover" loading="lazy" />
       </div>
 
       <div class="absolute -bottom-4 right-6 bg-white rounded-2xl px-5 py-3 shadow-xl flex items-center gap-2">

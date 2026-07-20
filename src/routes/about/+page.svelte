@@ -8,7 +8,7 @@
 
 <svelte:head><title>About Us – Eato</title></svelte:head>
 
-<HeroSection title={$t.about.title} />
+<HeroSection title={$t.about.title} image="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=900&q=80" />
 
 <!-- Story + Stats -->
 <section class="py-20 bg-\[\#F5A623\]">
@@ -24,18 +24,12 @@
             <div
                 class="rounded-2xl overflow-hidden aspect-video bg-gray-200 flex items-center justify-center"
             >
-                <svg
-                    class="w-16 h-16 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    /></svg
-                >
+                <img
+                    src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=800&q=80"
+                    alt={$t.about.storyTitle}
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                />
             </div>
             <div class="space-y-4">
                 {#each [{ v: "100%", l: "Happy Customers Served Daily" }, { v: "50+", l: "Unique Dishes" }, { v: "1000+", l: "Customers Daily" }] as s}
@@ -66,23 +60,21 @@
             {$t.about.teamSub}
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
-            {#each $t.about.team as member}
+            {#each $t.about.team as member, i}
                 <div class="group">
                     <div
                         class="aspect-square rounded-2xl bg-gray-200 mb-4 overflow-hidden flex items-center justify-center group-hover:shadow-xl transition-shadow"
                     >
-                        <svg
-                            class="w-16 h-16 text-gray-400"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1"
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                            /></svg
-                        >
+                        <img
+                            src={[
+                                'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80',
+                                'https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=500&q=80',
+                                'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=80'
+                            ][i % 3]}
+                            alt={member.name}
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
                     </div>
                     <h3 class="font-bold text-\[var\(--fg\)\]">
                         {member.name}

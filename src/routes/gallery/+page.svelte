@@ -23,7 +23,7 @@
 
 <svelte:head><title>Gallery – Eato</title></svelte:head>
 
-<HeroSection title={$t.gallery.title} />
+<HeroSection title={$t.gallery.title} image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" />
 
 <!-- Moments gallery -->
 <section class="py-20 bg-(--bg)">
@@ -57,37 +57,27 @@
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             <!-- Large item -->
             <div
-                class="col-span-2 row-span-2 rounded-2xl bg-gray-200 aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform cursor-pointer"
+                class="col-span-2 row-span-2 rounded-2xl bg-gray-200 aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform cursor-pointer overflow-hidden"
             >
-                <svg
-                    class="w-12 h-12 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    /></svg
-                >
+                <img
+                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80"
+                    alt="Restaurant moment"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                />
             </div>
-            {#each Array(6) as _}
+            {#each [
+                'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&q=80',
+                'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80',
+                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+                'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=500&q=80',
+                'https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80'
+            ] as src}
                 <div
-                    class="rounded-2xl bg-gray-200 aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform cursor-pointer"
+                    class="rounded-2xl bg-gray-200 aspect-square flex items-center justify-center hover:scale-[1.02] transition-transform cursor-pointer overflow-hidden"
                 >
-                    <svg
-                        class="w-8 h-8 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        /></svg
-                    >
+                    <img {src} alt="Restaurant moment" class="w-full h-full object-cover" loading="lazy" />
                 </div>
             {/each}
         </div>
@@ -107,18 +97,12 @@
         <div
             class="relative max-w-3xl mx-auto rounded-3xl overflow-hidden aspect-video bg-gray-800 flex items-center justify-center cursor-pointer group"
         >
-            <svg
-                class="w-16 h-16 text-gray-600"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1"
-                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                /></svg
-            >
+            <img
+                src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=80"
+                alt="Venue video tour"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+            />
             <!-- Play button -->
             <div class="absolute inset-0 flex items-center justify-center">
                 <div
@@ -157,7 +141,7 @@
             </a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {#each igPosts as post}
+            {#each igPosts as post, i}
                 <div
                     class="bg-(--bg-card) rounded-2xl overflow-hidden border border-(--border) hover:shadow-lg transition-shadow"
                 >
@@ -178,18 +162,16 @@
                     <div
                         class="aspect-square bg-gray-200 flex items-center justify-center"
                     >
-                        <svg
-                            class="w-10 h-10 text-gray-400"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="1"
-                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                            /></svg
-                        >
+                        <img
+                            src={[
+                                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500&q=80',
+                                'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80',
+                                'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80'
+                            ][i % 3]}
+                            alt="Instagram post by {post.user}"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        />
                     </div>
                     <div class="p-4">
                         <div class="flex items-center gap-4 mb-2">

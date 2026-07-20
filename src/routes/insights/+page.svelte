@@ -39,7 +39,7 @@
 
 <svelte:head><title>Insights – Eato</title></svelte:head>
 
-<HeroSection title={$t.insights.title} subtitle={$t.insights.sub} />
+<HeroSection title={$t.insights.title} subtitle={$t.insights.sub} image="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80" />
 
 <section class="py-20 bg-(--bg)">
     <div class="max-w-7xl mx-auto px-6">

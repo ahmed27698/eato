@@ -19,22 +19,15 @@
 
     <!-- Main content -->
     <div class="text-center z-10 mt-16">
-        <!-- Image placeholder -->
         <div
-            class="w-72 h-52 sm:w-96 sm:h-64 bg-gray-200 rounded-3xl mx-auto mb-10 flex items-center justify-center shadow-2xl"
+            class="w-72 h-52 sm:w-96 sm:h-64 bg-gray-200 rounded-3xl mx-auto mb-10 flex items-center justify-center shadow-2xl overflow-hidden"
         >
-            <svg
-                class="w-16 h-16 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1"
-                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                /></svg
-            >
+            <img
+                src="https://images.unsplash.com/photo-1481833761820-0509d3217039?w=700&q=80"
+                alt="Empty table"
+                class="w-full h-full object-cover"
+                loading="lazy"
+            />
         </div>
 
         <h1

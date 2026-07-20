@@ -51,7 +51,7 @@
 
 <svelte:head><title>Menu – Eato</title></svelte:head>
 
-<HeroSection title={$t.menu.title} subtitle={$t.menu.sub} />
+<HeroSection title={$t.menu.title} subtitle={$t.menu.sub} image="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=900&q=80" />
 
 <section class="py-20 bg-(--bg)">
     <div class="max-w-7xl mx-auto px-6">

@@ -70,7 +70,7 @@
 
 <svelte:head><title>Events & Private Dining – Eato</title></svelte:head>
 
-<HeroSection title={$t.events.title} subtitle={$t.events.sub} />
+<HeroSection title={$t.events.title} subtitle={$t.events.sub} image="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80" />
 
 <!-- Features accordion -->
 <section class="py-20 bg-[#F5A623]">
@@ -138,18 +138,12 @@
             <div
                 class="rounded-2xl overflow-hidden aspect-4/3 bg-gray-200 flex items-center justify-center"
             >
-                <svg
-                    class="w-16 h-16 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    /></svg
-                >
+                <img
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80"
+                    alt={$t.events.featuresTitle}
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                />
             </div>
         </div>
     </div>
@@ -166,37 +160,25 @@
         </p>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div
-                class="col-span-2 md:col-span-1 row-span-2 rounded-2xl bg-gray-200 aspect-square flex items-center justify-center"
+                class="col-span-2 md:col-span-1 row-span-2 rounded-2xl bg-gray-200 aspect-square flex items-center justify-center overflow-hidden"
             >
-                <svg
-                    class="w-10 h-10 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    /></svg
-                >
+                <img
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=80"
+                    alt="Private wedding event"
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                />
             </div>
-            {#each Array(4) as _}
+            {#each [
+                'https://images.unsplash.com/photo-1511578314322-379afb476865?w=500&q=80',
+                'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=500&q=80',
+                'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80',
+                'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80'
+            ] as src}
                 <div
-                    class="rounded-2xl bg-gray-200 aspect-video flex items-center justify-center"
+                    class="rounded-2xl bg-gray-200 aspect-video flex items-center justify-center overflow-hidden"
                 >
-                    <svg
-                        class="w-8 h-8 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        /></svg
-                    >
+                    <img {src} alt="Event moment" class="w-full h-full object-cover" loading="lazy" />
                 </div>
             {/each}
         </div>
@@ -210,26 +192,21 @@
             {$t.events.memoriesTitle}
         </h2>
         <div class="flex gap-4 overflow-x-auto pb-4 justify-center">
-            {#each Array(5) as _, i}
+            {#each [
+                'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80',
+                'https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80',
+                'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=400&q=80',
+                'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80',
+                'https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80'
+            ] as src, i}
                 <div
                     class="shrink-0 w-48 h-56 rounded-2xl bg-gray-200 flex items-center justify-center transform {i %
                         2 ===
                     0
                         ? 'rotate-2'
-                        : '-rotate-2'} hover:rotate-0 transition-transform cursor-pointer shadow-lg"
+                        : '-rotate-2'} hover:rotate-0 transition-transform cursor-pointer shadow-lg overflow-hidden"
                 >
-                    <svg
-                        class="w-8 h-8 text-gray-400"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="1"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                        /></svg
-                    >
+                    <img {src} alt="Event memory" class="w-full h-full object-cover" loading="lazy" />
                 </div>
             {/each}
         </div>
@@ -295,18 +272,12 @@
         <div
             class="rounded-3xl overflow-hidden aspect-video bg-gray-200 flex items-center justify-center mb-8 relative group cursor-pointer"
         >
-            <svg
-                class="w-16 h-16 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                ><path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="1"
-                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                /></svg
-            >
+            <img
+                src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=80"
+                alt="Event case study video"
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+            />
             <div class="absolute inset-0 flex items-center justify-center">
                 <div
                     class="w-14 h-14 bg-[#E63329] rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-xl"
@@ -340,20 +311,15 @@
     <div class="max-w-7xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div
-                class="rounded-2xl overflow-hidden aspect-4/3 bg-gray-200 flex items-center justify-center"
+                class="relative rounded-2xl overflow-hidden aspect-4/3 bg-gray-200 flex items-center justify-center"
             >
-                <svg
-                    class="w-16 h-16 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="1"
-                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                    /></svg
-                >
+                <img
+                    src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80"
+                    alt="Elegant Anniversary Dinner"
+                    class="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                />
+                <div class="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent"></div>
                 <div class="absolute bottom-6 left-6 text-white">
                     <p class="text-xs font-semibold mb-1">
                         Elegant Anniversary Dinner
